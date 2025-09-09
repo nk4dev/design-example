@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Web Design Lean Example">
+    <link rel="canonical" href="https://nknighta.me/webdesign/">
+    <meta property="og:title" content="Web Design Lean Example">
+    <meta property="og:description" content="Convert Twitter image URLs to different formats">
+    <meta property="og:image" content="https://ogp-img-gen.vercel.app/api/img-gen?text=Web+Design+Lean+Example">
+    <meta property="og:url" content="https://nknighta.me/webdesign/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Web Design Lean Example">
+    <meta name="twitter:description" content="Convert Twitter image URLs to different formats">
+    <meta name="twitter:image" content="https://ogp-img-gen.vercel.app/api/img-gen?text=Web+Design+Lean+Example">
+    <link rel="icon" type="image/x-icon" href="https://nk4dev.github.io/favicon.ico">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <link rel="stylesheet" href="map.css">
+    <title>Web Design Lean Example</title>
+</head>
+<body>
+    <div id="map"></div>
+    <button id="locationBtn" onclick="getCurrentLocation()">📍 現在地を取得</button>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+    <script>
+        // Initialize the map
+        var map = L.map('map').setView([51.505, -0.09], 13);
+
+        // Add OpenStreetMap tile layer
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        // Variable to store current location marker
+        var currentLocationMarker;
+
+        // Function to get current location
+        function getCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        var lat = position.coords.latitude;
+                        var lng = position.coords.longitude;
+                        
+                        // Move map to current location
+                        map.setView([lat, lng], 15);
+                        
+                        // Remove previous current location marker if exists
+                        if (currentLocationMarker) {
+                            map.removeLayer(currentLocationMarker);
+                        }
+                        
+                        // Add marker for current location
+                        currentLocationMarker = L.marker([lat, lng]).addTo(map);
+                        currentLocationMarker.bindPopup("<b>現在地</b><br>あなたの現在位置です").openPopup();
+                    },
+                    function(error) {
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+                                alert("位置情報の取得が拒否されました。ブラウザの設定で位置情報を許可してください。");
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                alert("位置情報が利用できません。");
+                                break;
+                            case error.TIMEOUT:
+                                alert("位置情報の取得がタイムアウトしました。");
+                                break;
+                            default:
+                                alert("位置情報の取得中にエラーが発生しました。");
+                                break;
+                        }
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 60000
+                    }
+                );
+            } else {
+                alert("このブラウザは位置情報取得に対応していません。");
+            }
+        }
+
+        // Automatically get current location when page loads
+        getCurrentLocation();
+    </script>
+</body>
+</html>

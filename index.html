@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Web Design Lean Example">
+    <link rel="canonical" href="https://nknighta.me/webdesign/">
+    <meta property="og:title" content="Web Design Lean Example">
+    <meta property="og:description" content="Convert Twitter image URLs to different formats">
+    <meta property="og:image" content="https://ogp-img-gen.vercel.app/api/img-gen?text=Web+Design+Lean+Example">
+    <meta property="og:url" content="https://nknighta.me/webdesign/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Web Design Lean Example">
+    <meta name="twitter:description" content="Convert Twitter image URLs to different formats">
+    <meta name="twitter:image" content="https://ogp-img-gen.vercel.app/api/img-gen?text=Web+Design+Lean+Example">
+    <link rel="icon" type="image/x-icon" href="https://nk4dev.github.io/favicon.ico">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="style.css">
+    <title>Web Design Lean Example | nk4dev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Noto+Sans+JP&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1 class="fade-in-text">Web Design Lean Example</h1>
+    </header>
+    <main>
+        <div>
+            <h2>Introduction</h2>
+            <p>
+                This website was created for learning design implementation. And this webpage is using
+                HTML,CSS,JavaScript.
+            </p>
+        </div>
+        <div class="maincontentspacer"></div>
+        <div class="content">
+            <div class="linkshead">
+                <h2>Content</h2>
+            </div>
+            <a href="/map" class="fade-in-text">
+                <p>Map</p>
+            </a>
+            <a href="https://nknighta.me/awesome-css-website/" class="fade-in-text">
+                <p>Awesome CSS Animation</p>
+            </a>
+        </div>
+        <div class="maincontentspacer"></div>
+        <div>
+            <h2>About Me</h2>
+            <p>
+                I'm a learning software development student in Japan. I write about programming, web development, and
+                technology on my
+                <a href="https://blog.nknighta.me/" target="_blank">blog (JP / EN)</a>.
+            </p>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 nk4dev</p>
+        <a href="https://nknighta.me/" target="_blank">Home Page</a>
+        <a href="https://nknighta.me/g" target="_blank">GitHub</a>
+        <a href="https://nknighta.me/x" target="_blank">X (JP / EN)</a>
+        <a href="https://nknighta.me/q" target="_blank">Qiita (JP)</a>
+    </footer>
+    <script>
+        // Add fade-in animation to all text elements on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            const textElements = document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, a, span, div, button, label');
+
+            textElements.forEach((element, index) => {
+                // Add fade-in class if not already present
+                if (!element.classList.contains('fade-in-text')) {
+                    element.classList.add('fade-in-text');
+                }
+
+                // Set staggered delay
+                element.style.animationDelay = (index * 0.1) + 's';
+            });
+        });
+    </script>
+</body>
+
+</html>
