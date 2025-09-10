@@ -43,9 +43,9 @@
             <div class="linkshead">
                 <h2>Content</h2>
             </div>
-            <a href="/map" class="fade-in-text">
+            <button id="buttonDesign" class="fade-in-text">
                 <p>Map</p>
-            </a>
+            </button>
             <a href="https://nknighta.me/awesome-css-website/" class="fade-in-text">
                 <p>Awesome CSS Animation</p>
             </a>
@@ -58,6 +58,47 @@
                 technology on my
                 <a href="https://blog.nknighta.me/" target="_blank">blog (JP / EN)</a>.
             </p>
+        </div>
+        <div>
+            <h2>Images</h2>
+            <p style="color: #999; font-size: 13px;">this is sample images by picsum.photos - random size grid layout</p>
+            <div class="image-grid">
+                <div class="image-container">
+                    <img src="https://picsum.photos/id/1/600/600" alt="Large Featured Image" class="fade-in-text">
+                </div>
+                <div class="image-container">
+                    <img src="https://picsum.photos/id/232/300/300" alt="Small Square Image" class="fade-in-text">
+                </div>
+                <div class="image-container">
+                    <img src="https://picsum.photos/id/230/300/600?grayscale" alt="Tall Portrait Image" class="fade-in-text">
+                </div>
+                <div class="image-container">
+                    <img src="https://picsum.photos/id/200/600/300?blur=1" alt="Wide Landscape Image" class="fade-in-text">
+                </div>
+                <div class="image-container">
+                    <img src="https://picsum.photos/id/42/300/300" alt="Regular Square Image" class="fade-in-text">
+                </div>
+                <div class="image-container">
+                    <img src="https://picsum.photos/id/180/300/300?grayscale" alt="Another Square Image" class="fade-in-text">
+                </div>
+                <div class="image-container">
+                    <img src="https://picsum.photos/id/100/300/300" alt="Additional Image 1" class="fade-in-text">
+                </div>
+                <div class="image-container">
+                    <img src="https://picsum.photos/id/202/300/300?blur=2" alt="Additional Image 2" class="fade-in-text">
+                </div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="linkshead">
+                <h2>Using Lib and API</h2>
+            </div>
+            <ul class="usedlib">
+                <li><a href="https://leafletjs.com/" target="_blank">Leaflet.js (Map Library)</a></li>
+                <li><a href="https://picsum.photos/" target="_blank">Picsum.photos (Image Placeholder API)</a></li>
+                <li><a href="https://fonts.google.com/" target="_blank">Google Fonts (Web Font Service)</a></li>
+                <li><a href="https://unpkg.com/" target="_blank">unpkg (CDN for Leaflet.js)</a></li>
+            </ul>
         </div>
     </main>
     <footer>
@@ -83,6 +124,7 @@
             });
         });
     </script>
+    <script src="event.js"></script>
 </body>
 
 </html>
